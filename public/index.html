@@ -3,33 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Dropzone Royale</title>
-    <link rel="stylesheet" href="/styles.css">
+    <meta name="description" content="Dropzone Royale is a colorful online battle royale web game with real-time multiplayer rooms, bots, loot, shooting, and a shrinking survival zone.">
+    <meta name="theme-color" content="#101827">
+    <meta property="og:title" content="Dropzone Royale">
+    <meta property="og:description" content="Play a fast online battle royale directly in your browser.">
+    <meta property="og:type" content="website">
+    <title>Dropzone Royale | Online Battle Royale Game</title>
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <main class="shell">
       <section class="hud top">
-        <div>
-          <strong>Dropzone Royale</strong>
-          <span id="roomLabel">Offline</span>
+        <div class="brand-strip">
+          <span class="logo-mark">DR</span>
+          <div>
+            <strong>Dropzone Royale</strong>
+            <span id="roomLabel">Offline</span>
+          </div>
         </div>
         <div class="stats">
           <span id="alive">Alive 0</span>
           <span id="ammo">Ammo 0</span>
           <span id="hp">HP 100</span>
+          <span id="shield">Shield 0</span>
         </div>
       </section>
 
       <canvas id="game" width="1280" height="720" aria-label="Battle royale arena"></canvas>
 
+      <aside class="panel">
+        <div class="panel-title">Loadout</div>
+        <div class="loadout-grid">
+          <div><span>Weapon</span><strong>Pulse AR</strong></div>
+          <div><span>Mode</span><strong>Squad Room</strong></div>
+          <div><span>Map</span><strong>Neon Atoll</strong></div>
+        </div>
+      </aside>
+
       <section class="hud bottom">
         <div id="feed">WASD to move. Mouse to aim. Hold click or Space to fire.</div>
-        <button id="leaveButton" type="button">Leave</button>
+        <button id="leaveButton" type="button" aria-label="Leave match">Leave</button>
       </section>
 
       <form id="lobby" class="lobby">
+        <div class="lobby-art" aria-hidden="true"></div>
+        <p class="eyebrow">Live browser battle royale</p>
         <h1>Dropzone Royale</h1>
-        <p>Join a room, survive the shrinking zone, loot supplies, and be the last player standing.</p>
+        <p>Drop into a colorful island arena, loot supplies, dodge the storm wall, and fight to be the last player standing.</p>
         <label>
           Name
           <input id="nameInput" maxlength="18" placeholder="Player" autocomplete="nickname">
@@ -41,6 +61,6 @@
         <button type="submit">Drop In</button>
       </form>
     </main>
-    <script src="/game.js"></script>
+    <script src="game.js"></script>
   </body>
 </html>
