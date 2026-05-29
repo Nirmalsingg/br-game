@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dropzone Royale</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hud top">
+        <div>
+          <strong>Dropzone Royale</strong>
+          <span id="roomLabel">Offline</span>
+        </div>
+        <div class="stats">
+          <span id="alive">Alive 0</span>
+          <span id="ammo">Ammo 0</span>
+          <span id="hp">HP 100</span>
+        </div>
+      </section>
+
+      <canvas id="game" width="1280" height="720" aria-label="Battle royale arena"></canvas>
+
+      <section class="hud bottom">
+        <div id="feed">WASD to move. Mouse to aim. Hold click or Space to fire.</div>
+        <button id="leaveButton" type="button">Leave</button>
+      </section>
+
+      <form id="lobby" class="lobby">
+        <h1>Dropzone Royale</h1>
+        <p>Join a room, survive the shrinking zone, loot supplies, and be the last player standing.</p>
+        <label>
+          Name
+          <input id="nameInput" maxlength="18" placeholder="Player" autocomplete="nickname">
+        </label>
+        <label>
+          Room
+          <input id="roomInput" maxlength="18" value="PUBLIC" autocomplete="off">
+        </label>
+        <button type="submit">Drop In</button>
+      </form>
+    </main>
+    <script src="/game.js"></script>
+  </body>
+</html>
