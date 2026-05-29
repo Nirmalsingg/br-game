@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || "0.0.0.0";
 const PUBLIC_DIR = path.join(__dirname, "public");
 const TICK_RATE = 30;
 const MAP_SIZE = 2800;
@@ -79,8 +80,8 @@ server.on("upgrade", (req, socket) => {
   socket.on("error", () => leaveRoom(client));
 });
 
-server.listen(PORT, () => {
-  console.log(`Battle Royale server running at http://localhost:${PORT}`);
+server.listen(PORT, HOST, () => {
+  console.log(`Battle Royale server running at http://${HOST}:${PORT}`);
 });
 
 setInterval(updateRooms, 1000 / TICK_RATE);
