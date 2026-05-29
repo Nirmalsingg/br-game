@@ -1,0 +1,12 @@
+{
+  "name": "web-battle-royale",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser battle royale prototype with no external dependencies.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

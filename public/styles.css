@@ -1,0 +1,167 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #101317;
+  color: #f5f0e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 10%, rgba(231, 91, 61, 0.16), transparent 30%),
+    linear-gradient(135deg, #13171b, #24271f 48%, #121819);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  position: relative;
+  min-height: 100vh;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  background: #293528;
+  cursor: crosshair;
+}
+
+.hud {
+  position: fixed;
+  z-index: 2;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.hud.top {
+  top: 16px;
+}
+
+.hud.bottom {
+  bottom: 16px;
+}
+
+.hud > div,
+.hud button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 14, 16, 0.72);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(14px);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.hud strong {
+  margin-right: 12px;
+}
+
+.stats {
+  display: flex;
+  gap: 10px;
+}
+
+.stats span {
+  min-width: 82px;
+  text-align: center;
+}
+
+.hud button {
+  color: #fff;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.lobby {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  width: min(440px, calc(100vw - 32px));
+  margin: auto;
+  height: max-content;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(12, 14, 16, 0.78);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(18px);
+}
+
+.lobby.hidden {
+  display: none;
+}
+
+.lobby h1 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 4.4rem);
+  line-height: 0.95;
+}
+
+.lobby p {
+  margin: 0 0 4px;
+  color: #c9d0c8;
+}
+
+.lobby label {
+  display: grid;
+  gap: 8px;
+  color: #d8ded7;
+}
+
+.lobby input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+}
+
+.lobby button {
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 16px;
+  background: #e94f37;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  .hud {
+    left: 10px;
+    right: 10px;
+    align-items: stretch;
+  }
+
+  .hud.top {
+    flex-direction: column;
+  }
+
+  .stats span {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .hud.bottom {
+    bottom: 10px;
+  }
+}
